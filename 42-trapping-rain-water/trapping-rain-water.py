@@ -1,23 +1,32 @@
 class Solution:
-    def trap(self, height):
-        n = len(height)
+    def trap(self, height: list[int]) -> int:
 
-        max_left = [0] * n
-        max_right = [0] * n
+        left = 0
+        right = len(height) - 1
 
-        max_left[0] = height[0]
+        left_max = 0
+        right_max = 0
 
-        for i in range(1, n):
-            max_left[i] = max(max_left[i - 1], height[i])
+        total_water = 0
 
-        max_right[n - 1] = height[n - 1]
+        while left < right:
 
-        for i in range(n - 2, -1, -1):
-            max_right[i] = max(max_right[i + 1], height[i])
+            if height[left] < height[right]:
 
-        water = 0
+                if height[left] >= left_max:
+                    left_max = height[left]
+                else:
+                    total_water += left_max - height[left]
 
-        for i in range(n):
-            water += min(max_left[i], max_right[i]) - height[i]
+                left += 1
 
-        return water
+            else:
+
+                if height[right] >= right_max:
+                    right_max = height[right]
+                else:
+                    total_water += right_max - height[right]
+
+                right -= 1
+
+        return total_water
